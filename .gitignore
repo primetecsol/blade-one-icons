@@ -1,0 +1,21 @@
+/vendor/
+/composer.lock
+
+# PHPUnit
+/.phpunit.cache/
+/coverage/
+
+# IDEs and editors
+/.idea/
+/.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.*
+!.env.example
