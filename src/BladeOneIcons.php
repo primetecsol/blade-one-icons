@@ -20,7 +20,21 @@ final class BladeOneIcons
     {
         $icons ??= self::createRegistry();
 
-        $blade->directiveRT('icon', static function (string $name, array $attributes = []) use ($icons): void {
+        $blade->directiveRT('icon', static function (...$arguments) use ($icons): void {
+            if ($arguments === []) {
+                return;
+            }
+
+            $name = $arguments[0] ?? null;
+            if (!is_string($name) || $name === '') {
+                return;
+            }
+
+            $attributes = $arguments[1] ?? [];
+            if (!is_array($attributes)) {
+                $attributes = [];
+            }
+
             echo $icons->render($name, $attributes);
         });
 

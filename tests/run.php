@@ -95,6 +95,13 @@ BladeOneIcons::register($blade, $icons);
 $bladeOutput = $blade->run('icon');
 assert_true($bladeOutput === '<svg class="icon icon-default from-blade" aria-hidden="true"><path /></svg>', 'BladeOne @icon directive should render.');
 
+file_put_contents($viewPath . '/empty.blade.php', "prefix @icon suffix");
+$blade = new BladeOne($viewPath, $cachePath, BladeOne::MODE_DEBUG);
+BladeOneIcons::register($blade, $icons);
+
+$emptyDirectiveOutput = $blade->run('empty');
+assert_true($emptyDirectiveOutput === 'prefix  suffix', 'BladeOne @icon directive without arguments should be a no-op.');
+
 file_put_contents($viewPath . '/bundled.blade.php', "@icon('academicons:orcid', ['class' => 'from-bundled'])");
 $blade = new BladeOne($viewPath, $cachePath, BladeOne::MODE_DEBUG);
 BladeOneIcons::register($blade);
